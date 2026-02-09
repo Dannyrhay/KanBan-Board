@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react"
 import { Search, Bell, Settings, Command, BarChart2, Sun, Moon, ChevronDown, Menu, X, Filter } from "lucide-react"
-import { useTheme } from "../context/ThemeContext"
+import { useTheme } from "../../theme"
 import { useBoards } from "../context/BoardsContext"
 import {
     DndContext,
@@ -14,15 +14,13 @@ import {
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable"
 
 import Column from "./Column"
-import TaskCard from "./TaskCard"
-import NewTaskModal from "./NewTaskModal"
-import ColumnSettingsModal from "./ColumnSettingsModal"
-import SettingsModal from "./SettingsModal"
-import AnalyticsDashboard from "./AnalyticsDashboard"
-import CommandPalette from "./CommandPalette"
+import { TaskCard } from "../../tasks"
+import { NewTaskModal } from "../../tasks"
+import { ColumnSettingsModal, SettingsModal } from "../../settings"
+import { AnalyticsDashboard } from "../../analytics"
+import { CommandPalette, FilterDropdown } from "../../../shared/components"
 import BoardSwitcher from "./BoardSwitcher"
-import FilterDropdown from "./FilterDropdown"
-import { mockData } from "../data/mockData"
+import { mockData } from "../../../data/mockData"
 
 const generateId = () => `task-${Date.now()}`
 

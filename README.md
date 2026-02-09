@@ -40,6 +40,39 @@ npm run build
 - **Lucide React** - Icons
 - **LocalStorage** - Data persistence
 
+## 🏗️ Architecture
+
+This project follows a **Modular Monolith** architecture for better maintainability and scalability.
+
+```
+src/
+├── modules/           # Feature modules (self-contained)
+│   ├── analytics/     # Analytics dashboard & metrics
+│   ├── board/         # Board, columns, drag-drop, BoardsContext
+│   ├── settings/      # App & column settings modals
+│   ├── sync/          # Data sync functionality
+│   ├── tasks/         # Task cards, creation, editing
+│   └── theme/         # Theme context & toggle
+├── shared/            # Shared layer
+│   ├── components/    # Reusable UI (CommandPalette, FilterDropdown, ui/)
+│   └── lib/           # Utilities
+├── App.jsx            # App shell with providers
+├── main.jsx           # Entry point
+└── index.css          # Global styles
+```
+
+### Module Structure
+
+Each module contains:
+- `components/` - Module-specific React components
+- `context/` - State management (where applicable)
+- `index.js` - Public API exports
+
+### Key Principles
+- **Encapsulation** - Modules import via public APIs (`index.js`), not internal files
+- **Independence** - Each module owns its components, state, and logic
+- **Shared Layer** - Common utilities and UI primitives in `shared/`
+
 ---
 
 ## 🔮 V2.0 Roadmap

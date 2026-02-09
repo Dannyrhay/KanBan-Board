@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { X, Search, Plus, LayoutGrid, Moon, Sun, Settings, BarChart2, RotateCcw } from "lucide-react"
-import { useTheme } from "../context/ThemeContext"
+import { useTheme } from "../../modules/theme"
 
 const CommandPalette = ({ isOpen, onClose, onCommand }) => {
     const [query, setQuery] = useState("")

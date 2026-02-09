@@ -1,7 +1,6 @@
 
-import Board from "./components/Board"
-import { ThemeProvider } from "./context/ThemeContext"
-import { BoardsProvider } from "./context/BoardsContext"
+import { Board, BoardsProvider } from "./modules/board"
+import { ThemeProvider } from "./modules/theme"
 
 function App() {
   return (

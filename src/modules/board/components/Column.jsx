@@ -2,7 +2,7 @@
 import { useDroppable } from "@dnd-kit/core"
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { Plus, MoreHorizontal, AlertOctagon } from "lucide-react"
-import TaskCard from "./TaskCard"
+import { TaskCard } from "../../tasks"
 
 const Column = ({ column, tasks, onAddTask, onEditTask, onSettings }) => {
     const { id, title, wipLimit } = column

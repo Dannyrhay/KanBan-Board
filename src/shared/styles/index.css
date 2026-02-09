@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+/* ===== CSS Variables for Theming ===== */
+:root {
+    /* Dark Theme (Glossy Black) */
+    --bg-gradient-start: #121212;
+    --bg-gradient-end: #000000;
+    --text-primary: rgba(255, 255, 255, 0.95);
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --surface-primary: rgba(10, 10, 10, 0.6);
+    --surface-secondary: rgba(255, 255, 255, 0.03);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border-primary: rgba(255, 255, 255, 0.15);
+    --border-secondary: rgba(255, 255, 255, 0.08);
+    --header-bg: rgba(0, 0, 0, 0.7);
+    --scrollbar-track: rgba(0, 0, 0, 0.1);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: dark;
+    color: var(--text-primary);
+    background-color: #242424;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --bg-gradient-start: #e0eafc;
+    --bg-gradient-end: #cfdef3;
+    --text-primary: rgba(0, 0, 0, 0.87);
+    --text-secondary: rgba(0, 0, 0, 0.6);
+    --text-muted: rgba(0, 0, 0, 0.4);
+    --surface-primary: rgba(255, 255, 255, 0.95);
+    --surface-secondary: rgba(255, 255, 255, 0.8);
+    --surface-hover: rgba(255, 255, 255, 1);
+    --border-primary: rgba(0, 0, 0, 0.1);
+    --border-secondary: rgba(0, 0, 0, 0.06);
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --scrollbar-track: rgba(0, 0, 0, 0.05);
+    --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+    --scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #000000 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light Theme Body Override */
+[data-theme="light"] body,
+body[data-theme="light"] {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+}
+
+/* Light Mode Text Color Overrides */
+[data-theme="light"] .text-white {
+    color: rgba(0, 0, 0, 0.87) !important;
+}
+
+[data-theme="light"] .text-white\/90,
+[data-theme="light"] .text-white\/80,
+[data-theme="light"] .text-white\/70 {
+    color: rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/40 {
+    color: rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-theme="light"] .text-white\/30,
+[data-theme="light"] .text-white\/20 {
+    color: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Light Mode Background Overrides */
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/10 {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .bg-black\/20,
+[data-theme="light"] .bg-black\/30 {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] .bg-black\/60,
+[data-theme="light"] .bg-black\/80 {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Light Mode Border Overrides */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/20 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Light Mode Hover Overrides */
+[data-theme="light"] .hover\:bg-white\/5:hover,
+[data-theme="light"] .hover\:bg-white\/10:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .hover\:text-white:hover {
+    color: rgba(0, 0, 0, 0.87) !important;
+}
+
+/* Light Mode Placeholder Overrides */
+[data-theme="light"] .placeholder\:text-white\/20::placeholder {
+    color: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Light Mode Slate Text Overrides */
+[data-theme="light"] .text-slate-300,
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-slate-500 {
+    color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Light Mode Gray Text Overrides */
+[data-theme="light"] .text-gray-400 {
+    color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    backdrop-filter: blur(var(--backdrop-blur-glass));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur-glass));
+    box-shadow: var(--shadow-glass);
+}
+
+.glass-card {
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-secondary);
+    backdrop-filter: blur(5px);
+    transition: all 0.2s ease-in-out;
+}
+
+.glass-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.glass-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-secondary);
+    backdrop-filter: blur(10px);
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slideUp {
+    animation: slideUp 0.4s ease-out forwards;
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.2s ease-out forwards;
+}
+
+/* Staggered animation delays for children */
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+/* Text color utilities for theming */
+.text-theme-primary {
+    color: var(--text-primary);
+}
+
+.text-theme-secondary {
+    color: var(--text-secondary);
+}
+
+.text-theme-muted {
+    color: var(--text-muted);
+}
+
+/* Surface utilities */
+.bg-theme-surface {
+    background: var(--surface-primary);
+}
+
+.bg-theme-surface-secondary {
+    background: var(--surface-secondary);
+}
+
+.border-theme {
+    border-color: var(--border-primary);
+}
+
+.border-theme-secondary {
+    border-color: var(--border-secondary);
+}
+
+/* ===== Responsive Utilities ===== */
+
+/* Mobile-first responsive utilities */
+.hide-mobile {
+    display: none;
+}
+
+.show-mobile {
+    display: flex;
+}
+
+/* Small screens and up (640px) */
+@media (min-width: 640px) {
+    .hide-mobile {
+        display: flex;
+    }
+
+    .show-mobile-only {
+        display: none;
+    }
+}
+
+/* Medium screens and up (768px) */
+@media (min-width: 768px) {
+    .hide-tablet {
+        display: flex;
+    }
+}
+
+/* Large screens and up (1024px) */
+@media (min-width: 1024px) {
+    .hide-desktop {
+        display: none;
+    }
+}
+
+/* Responsive header */
+.responsive-header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+    .responsive-header {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-header {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Responsive board layout */
+.responsive-board {
+    padding: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+    .responsive-board {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-board {
+        padding: 2rem;
+    }
+}
+
+/* Responsive column width */
+.responsive-column {
+    min-width: 280px;
+    width: 280px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .responsive-column {
+        min-width: 280px;
+        width: 300px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-column {
+        min-width: 280px;
+        flex-grow: 1;
+        flex-shrink: 1;
+        width: auto;
+        max-width: 400px;
+    }
+}
+
+@media (min-width: 1536px) {
+    .responsive-column {
+        max-width: 450px;
+    }
+}
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile slide-in menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 280px;
+    max-width: 85vw;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border-secondary);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+/* Touch-friendly buttons */
+.touch-target {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* Responsive text */
+.text-responsive {
+    font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+    .text-responsive {
+        font-size: 1rem;
+    }
+}
+
+/* Responsive gap */
+.gap-responsive {
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .gap-responsive {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gap-responsive {
+        gap: 1.5rem;
+    }
+}
